@@ -1,13 +1,10 @@
 import ollama
+import json
+from pathlib import Path
+import db
 from pydantic import BaseModel
 
 MODEL = "llama3.2:3b"
-
-question = "How do you detect a cycle in a linked list?"
-reference = (
-    "Best: slow and fast pointers, O(n) time, O(1) space. "
-    "Also valid but uses O(n) space: hash set of visited nodes."
-)
 
 class Feedback(BaseModel):
     comment: str
@@ -16,7 +13,7 @@ class Feedback(BaseModel):
     mentions_complexity: bool
     follow_up: str
 
-def evaluate(answer):
+def evaluate(question, reference, answer):
     response = ollama.chat(
         model=MODEL,
         messages=[
@@ -37,10 +34,20 @@ def score(f):
         return 2
     return 6 + 2 * f.uses_optimal_space + 2 * f.mentions_complexity
 
-print("Question:", question)
-result = evaluate(input("Your answer: "))
+questions = json.loads(
+    (Path(__file__).parent / "questions.json").read_text(encoding="utf-8"))
 
-print(f"\nScore: {score(result)}/10")
+def pick_question():
+    avg = db.averages()
+    # unanswered first (-1), then lowest average score
+    return min(questions, key=lambda q: avg.get(q["id"], -1))
+
+q = pick_question()
+print(f"[{q['topic']}] {q['question']}")
+result = evaluate(q["question"], q["reference"], input("Your answer: "))
+points = score(result)
+db.save(q["id"], points)
+
+print(f"\nScore: {points}/10")
 print("Feedback:", result.comment)
 print("Follow-up:", result.follow_up)
-print("\nRaw:", result.model_dump())

@@ -1,0 +1,11 @@
+[
+  {"id": 1, "topic": "linked list",
+   "question": "How do you detect a cycle in a linked list?",
+   "reference": "Best: slow and fast pointers, O(n) time, O(1) space. Also valid: hash set, O(n) space."},
+  {"id": 2, "topic": "arrays",
+   "question": "How do you find two numbers in an unsorted array that add up to a target?",
+   "reference": "Best: hash map of seen values, O(n) time, O(n) space. Also valid: sort and two pointers, O(n log n)."},
+  {"id": 3, "topic": "stack",
+   "question": "How do you check if a string of brackets is balanced?",
+   "reference": "Best: stack, push opening, match on closing, stack empty at end. O(n) time, O(n) space."}
+]
