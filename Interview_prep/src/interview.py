@@ -10,6 +10,8 @@ import re
 
 MODEL = "llama3.2:3b"
 
+client = ollama.Client(timeout=120)
+
 questions = json.loads(
     (Path(__file__).parent / "questions.json").read_text(encoding="utf-8"))
 
@@ -23,7 +25,7 @@ class Feedback(BaseModel):
 
 
 def evaluate(question, reference, answer):
-    response = ollama.chat(
+    response = client.chat(
         model=MODEL,
         messages=[
             {"role": "system", "content":
@@ -36,7 +38,7 @@ def evaluate(question, reference, answer):
                 f"Candidate answer: {answer}"},
         ],
         format=Feedback.model_json_schema(),
-        options={"temperature": 0},
+        options={"temperature": 0, "num_predict": 400},
     )
     return Feedback.model_validate_json(response["message"]["content"])
 
@@ -55,7 +57,12 @@ def run_question(q):
     if answer.lower() == "quit":
         return None
 
-    result = evaluate(q["question"], q["reference"], answer)
+    print("Evaluating...")
+    try:
+        result = evaluate(q["question"], q["reference"], answer)
+    except Exception as e:
+        print("Could not evaluate this answer:", e)
+        return 0
     result.mentions_complexity = bool(
         re.search(r"\bO\s*\(|\b(linear|constant) (time|space)", answer, re.I))
     points = score(result)
