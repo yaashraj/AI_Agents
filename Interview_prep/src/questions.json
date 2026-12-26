@@ -1,11 +1,302 @@
 [
-  {"id": 1, "topic": "linked list",
-   "question": "How do you detect a cycle in a linked list?",
-   "reference": "Best: slow and fast pointers, O(n) time, O(1) space. Also valid: hash set, O(n) space."},
-  {"id": 2, "topic": "arrays",
-   "question": "How do you find two numbers in an unsorted array that add up to a target?",
-   "reference": "Best: hash map of seen values, O(n) time, O(n) space. Also valid: sort and two pointers, O(n log n)."},
-  {"id": 3, "topic": "stack",
-   "question": "How do you check if a string of brackets is balanced?",
-   "reference": "Best: stack, push opening, match on closing, stack empty at end. O(n) time, O(n) space."}
+  {
+    "id": 1,
+    "topic": "linked list",
+    "question": "How do you detect a cycle in a linked list?",
+    "reference": "Best: slow and fast pointers, O(n) time, O(1) space. Also valid: hash set, O(n) space."
+  },
+  {
+    "id": 2,
+    "topic": "arrays",
+    "question": "How do you find two numbers in an unsorted array that add up to a target?",
+    "reference": "Best: hash map of seen values, O(n) time, O(n) space. Also valid: sort and two pointers, O(n log n)."
+  },
+  {
+    "id": 3,
+    "topic": "stack",
+    "question": "How do you check if a string of brackets is balanced?",
+    "reference": "Best: stack, push opening, match on closing, stack empty at end, O(n) time, O(n) space. Also valid: repeatedly remove matching pairs, O(n^2)."
+  },
+  {
+    "id": 4,
+    "topic": "arrays",
+    "question": "How do you find the maximum sum of a contiguous subarray?",
+    "reference": "Best: Kadane's algorithm, O(n) time, O(1) space. Also valid: check all subarrays with running sums, O(n^2)."
+  },
+  {
+    "id": 5,
+    "topic": "arrays",
+    "question": "How do you move all zeros to the end while keeping the order of other elements?",
+    "reference": "Best: write pointer for non-zero values, O(n) time, O(1) space. Also valid: copy into a new array, O(n) space."
+  },
+  {
+    "id": 6,
+    "topic": "arrays",
+    "question": "How do you find the missing number in an array of n distinct numbers from 0 to n?",
+    "reference": "Best: XOR or sum formula, O(n) time, O(1) space. Also valid: sorting, O(n log n), or a hash set, O(n) space."
+  },
+  {
+    "id": 7,
+    "topic": "arrays",
+    "question": "How do you rotate an array to the right by k steps?",
+    "reference": "Best: k mod n, reverse the whole array then both parts, O(n) time, O(1) space. Also valid: extra array, O(n) space."
+  },
+  {
+    "id": 8,
+    "topic": "arrays",
+    "question": "How do you find the maximum profit from one buy and one sell of a stock?",
+    "reference": "Best: track minimum price so far and best profit, O(n) time, O(1) space. Also valid: try all pairs, O(n^2)."
+  },
+  {
+    "id": 9,
+    "topic": "arrays",
+    "question": "How do you build an array of products of all elements except self without division?",
+    "reference": "Best: prefix and suffix products, O(n) time, O(1) extra space besides output. Also valid: separate prefix and suffix arrays, O(n) space."
+  },
+  {
+    "id": 10,
+    "topic": "arrays",
+    "question": "How do you find the majority element that appears more than n/2 times?",
+    "reference": "Best: Boyer-Moore voting, O(n) time, O(1) space. Also valid: hash map counts, O(n) space, or sorting, O(n log n)."
+  },
+  {
+    "id": 11,
+    "topic": "arrays",
+    "question": "How do you merge overlapping intervals?",
+    "reference": "Best: sort by start then merge, O(n log n) time. Also valid: compare every pair repeatedly, O(n^2) or worse."
+  },
+  {
+    "id": 12,
+    "topic": "two pointers",
+    "question": "How do you find three numbers that add up to zero without duplicate triplets?",
+    "reference": "Best: sort, fix one and use two pointers, skip duplicates, O(n^2) time. Also valid: three loops with a set, O(n^3)."
+  },
+  {
+    "id": 13,
+    "topic": "two pointers",
+    "question": "How do you find the container that holds the most water given wall heights?",
+    "reference": "Best: pointers at both ends, move the shorter wall, O(n) time, O(1) space. Also valid: check all pairs, O(n^2)."
+  },
+  {
+    "id": 14,
+    "topic": "strings",
+    "question": "How do you check if two strings are anagrams?",
+    "reference": "Best: count characters, O(n) time. Also valid: sort both strings, O(n log n)."
+  },
+  {
+    "id": 15,
+    "topic": "strings",
+    "question": "How do you check if a string is a palindrome?",
+    "reference": "Best: two pointers from both ends, O(n) time, O(1) space. Also valid: compare with a reversed copy, O(n) space."
+  },
+  {
+    "id": 16,
+    "topic": "strings",
+    "question": "How do you find the first non-repeating character in a string?",
+    "reference": "Best: count frequencies then scan again, O(n) time. Also valid: nested loops, O(n^2)."
+  },
+  {
+    "id": 17,
+    "topic": "sliding window",
+    "question": "How do you find the longest substring without repeating characters?",
+    "reference": "Best: sliding window with a set or last-seen map, O(n) time. Also valid: check every substring, O(n^2) or O(n^3)."
+  },
+  {
+    "id": 18,
+    "topic": "sliding window",
+    "question": "How do you find the maximum sum of any k consecutive elements?",
+    "reference": "Best: fixed sliding window, O(n) time, O(1) space. Also valid: recompute each window, O(nk)."
+  },
+  {
+    "id": 19,
+    "topic": "sliding window",
+    "question": "How do you find the maximum of every window of size k?",
+    "reference": "Best: deque of indices with decreasing values, O(n) time. Also valid: max heap, O(n log n), or brute force, O(nk)."
+  },
+  {
+    "id": 20,
+    "topic": "hashing",
+    "question": "How do you group anagrams together from a list of words?",
+    "reference": "Best: hash map keyed by character counts, O(nk) time. Also valid: key by sorted word, O(nk log k)."
+  },
+  {
+    "id": 21,
+    "topic": "hashing",
+    "question": "How do you count subarrays whose sum equals k, with negative numbers allowed?",
+    "reference": "Best: prefix sums with a hash map of counts, O(n) time, O(n) space. Also valid: all subarrays with running sums, O(n^2)."
+  },
+  {
+    "id": 22,
+    "topic": "binary search",
+    "question": "How do you find a target in a sorted array?",
+    "reference": "Best: binary search, O(log n) time, O(1) space. Also valid: linear search, O(n)."
+  },
+  {
+    "id": 23,
+    "topic": "binary search",
+    "question": "How do you search a target in a rotated sorted array with distinct values?",
+    "reference": "Best: binary search on the sorted half, O(log n). Also valid: linear search, O(n)."
+  },
+  {
+    "id": 24,
+    "topic": "binary search",
+    "question": "How do you find the first and last position of a target in a sorted array?",
+    "reference": "Best: two binary searches for the bounds, O(log n). Also valid: linear scan, O(n)."
+  },
+  {
+    "id": 25,
+    "topic": "binary search",
+    "question": "How do you find the integer square root of a number?",
+    "reference": "Best: binary search on the answer, O(log n). Also valid: try each integer, O(sqrt n)."
+  },
+  {
+    "id": 26,
+    "topic": "linked list",
+    "question": "How do you reverse a singly linked list?",
+    "reference": "Best: iterate with previous, current and next pointers, O(n) time, O(1) space. Also valid: recursion or a stack, O(n) space."
+  },
+  {
+    "id": 27,
+    "topic": "linked list",
+    "question": "How do you find the middle of a linked list?",
+    "reference": "Best: slow and fast pointers, one pass, O(1) space. Also valid: count length then walk halfway, two passes."
+  },
+  {
+    "id": 28,
+    "topic": "linked list",
+    "question": "How do you merge two sorted linked lists?",
+    "reference": "Best: dummy node and relink the smaller head, O(n+m) time, O(1) space. Also valid: collect all values and sort, O((n+m) log(n+m))."
+  },
+  {
+    "id": 29,
+    "topic": "linked list",
+    "question": "How do you remove the nth node from the end of a list?",
+    "reference": "Best: two pointers n apart with a dummy node, one pass, O(1) space. Also valid: count length first, two passes."
+  },
+  {
+    "id": 30,
+    "topic": "stack",
+    "question": "How do you design a stack that returns its minimum in O(1)?",
+    "reference": "Best: keep a second stack of minimums, all operations O(1). Also valid: scan the stack for the minimum, O(n)."
+  },
+  {
+    "id": 31,
+    "topic": "stack",
+    "question": "How do you find the next greater element for each item in an array?",
+    "reference": "Best: monotonic decreasing stack, O(n) time. Also valid: scan right from each item, O(n^2)."
+  },
+  {
+    "id": 32,
+    "topic": "queue",
+    "question": "How do you implement a queue using two stacks?",
+    "reference": "Best: push to input stack, move to output stack only when it is empty, amortized O(1). Also valid: move all elements on every operation, O(n)."
+  },
+  {
+    "id": 33,
+    "topic": "trees",
+    "question": "How do you find the maximum depth of a binary tree?",
+    "reference": "Best: recursive DFS, 1 plus the deeper child, O(n) time. Also valid: level order BFS, O(n) time."
+  },
+  {
+    "id": 34,
+    "topic": "trees",
+    "question": "How do you traverse a binary tree level by level?",
+    "reference": "Best: BFS with a queue, O(n) time. Also valid: DFS that records depth, O(n) time."
+  },
+  {
+    "id": 35,
+    "topic": "trees",
+    "question": "How do you check if a binary tree is a valid binary search tree?",
+    "reference": "Best: DFS with min and max bounds or increasing inorder, O(n) time. Also valid: check every node against its whole subtrees, O(n^2)."
+  },
+  {
+    "id": 36,
+    "topic": "trees",
+    "question": "How do you invert a binary tree?",
+    "reference": "Best: swap left and right children at every node, O(n) time. Also valid: iterative BFS swapping children, O(n)."
+  },
+  {
+    "id": 37,
+    "topic": "trees",
+    "question": "How do you find the lowest common ancestor in a binary search tree?",
+    "reference": "Best: walk down from the root until the values split, O(h) time, O(1) space. Also valid: store both root paths and compare, O(h) space."
+  },
+  {
+    "id": 38,
+    "topic": "heap",
+    "question": "How do you find the kth largest element in an array?",
+    "reference": "Best: quickselect O(n) average, or a min heap of size k, O(n log k). Also valid: sort the array, O(n log n)."
+  },
+  {
+    "id": 39,
+    "topic": "heap",
+    "question": "How do you merge k sorted lists?",
+    "reference": "Best: min heap of list heads or divide and conquer, O(N log k). Also valid: collect and sort all values, O(N log N)."
+  },
+  {
+    "id": 40,
+    "topic": "heap",
+    "question": "How do you find the k most frequent elements?",
+    "reference": "Best: count then bucket sort, O(n), or heap, O(n log k). Also valid: count then sort all, O(n log n)."
+  },
+  {
+    "id": 41,
+    "topic": "graphs",
+    "question": "How do you count islands in a grid of land and water?",
+    "reference": "Best: DFS or BFS from each unvisited land cell, O(rows x cols). Also valid: union find over neighbouring land cells."
+  },
+  {
+    "id": 42,
+    "topic": "graphs",
+    "question": "How do you detect a cycle in a directed graph?",
+    "reference": "Best: DFS with visiting and visited states or Kahn's algorithm, O(V+E). Also valid: DFS from every node without memo, much slower."
+  },
+  {
+    "id": 43,
+    "topic": "graphs",
+    "question": "How do you find the shortest path in an unweighted graph?",
+    "reference": "Best: BFS from the source, O(V+E). Also valid: try all paths with DFS, exponential."
+  },
+  {
+    "id": 44,
+    "topic": "graphs",
+    "question": "How do you find shortest paths with non-negative edge weights?",
+    "reference": "Best: Dijkstra with a min heap, O((V+E) log V). Also valid: Bellman-Ford, O(VE)."
+  },
+  {
+    "id": 45,
+    "topic": "graphs",
+    "question": "How do you order courses that have prerequisites?",
+    "reference": "Best: topological sort, a cycle means impossible, O(V+E). Also valid: repeatedly scan for a course with no pending prerequisite, O(VE)."
+  },
+  {
+    "id": 46,
+    "topic": "dynamic programming",
+    "question": "How many ways can you climb n stairs taking 1 or 2 steps?",
+    "reference": "Best: DP keeping the last two values, O(n) time, O(1) space. Also valid: memoisation or DP array, O(n) space."
+  },
+  {
+    "id": 47,
+    "topic": "dynamic programming",
+    "question": "How do you find the fewest coins to make an amount?",
+    "reference": "Best: DP over amounts, O(amount x coins). Also valid: try all combinations, exponential."
+  },
+  {
+    "id": 48,
+    "topic": "dynamic programming",
+    "question": "How do you solve house robber, where adjacent houses cannot both be taken?",
+    "reference": "Best: DP with two variables, O(n) time, O(1) space. Also valid: DP array, O(n) space."
+  },
+  {
+    "id": 49,
+    "topic": "dynamic programming",
+    "question": "How do you find the length of the longest increasing subsequence?",
+    "reference": "Best: binary search on smallest tails, O(n log n). Also valid: DP comparing all earlier items, O(n^2)."
+  },
+  {
+    "id": 50,
+    "topic": "backtracking",
+    "question": "How do you generate all subsets of a set of distinct numbers?",
+    "reference": "Best: backtracking with include or exclude, O(n x 2^n). Also valid: bitmask enumeration, O(n x 2^n)."
+  }
 ]
