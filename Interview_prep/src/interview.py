@@ -70,6 +70,13 @@ def ask_follow_up(q, answer, follow_up):
     except Exception as e:
         print("Could not check the follow-up:", e)
 
+def grade(q, answer):
+    result = evaluate(q["question"], q["reference"], answer)
+    result.mentions_complexity = bool(
+        re.search(r"\bO\s*\(|\b(linear|constant) (time|space)", answer, re.I))
+    points = score(result)
+    db.save(q["id"], points)
+    return result, points
 
 def run_question(q):
     print(f"\n[{q['topic']}] {q['question']}")
@@ -81,14 +88,10 @@ def run_question(q):
 
     print("Evaluating...")
     try:
-        result = evaluate(q["question"], q["reference"], answer)
+        result, points = grade(q, answer)
     except Exception as e:
         print("Could not evaluate this answer:", e)
         return 0
-    result.mentions_complexity = bool(
-        re.search(r"\bO\s*\(|\b(linear|constant) (time|space)", answer, re.I))
-    points = score(result)
-    db.save(q["id"], points)
     print(f"\nScore: {points}/10")
     print("Feedback:", result.comment)
     print("Reference:", q["reference"])
