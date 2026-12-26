@@ -108,9 +108,10 @@ def run_question(q):
     return points
 
 
-def pick_question():
+def pick_question(topic=None):
     latest, last_id = db.history()
-    choices = [q for q in questions if q["id"] != last_id] or questions
+    pool = [q for q in questions if topic in (None, q["topic"])]
+    choices = [q for q in pool if q["id"] != last_id] or pool
     return min(choices, key=lambda q: latest.get(q["id"], -1))
 
 

@@ -1,16 +1,28 @@
+import pandas as pd
 import streamlit as st
-from interview import grade, pick_question
+
+import db
+from interview import grade, pick_question, questions
 
 st.title("DSA Interview Prep")
 
-if "q" not in st.session_state:
-    st.session_state.q = pick_question()
-    st.session_state.result = None
-q = st.session_state.q
+topics = sorted({q["topic"] for q in questions})
+choice = st.sidebar.selectbox("Topic", ["All"] + topics)
+topic = None if choice == "All" else choice
 
+def new_question():
+    st.session_state.q = pick_question(topic)
+    st.session_state.result = None
+    st.session_state.round = st.session_state.get("round", 0) + 1
+
+if "q" not in st.session_state or st.session_state.topic != topic:
+    st.session_state.topic = topic
+    new_question()
+
+q = st.session_state.q
 st.subheader(q["question"])
 st.caption(q["topic"])
-answer = st.text_area("Your answer", key=f"answer_{q['id']}")
+answer = st.text_area("Your answer", key=f"answer_{st.session_state.round}")
 
 if st.button("Submit") and answer.strip():
     with st.spinner("Evaluating..."):
@@ -26,7 +38,11 @@ if st.session_state.result:
     st.write(result.comment)
     st.info(f"Reference: {q['reference']}")
 
-    if st.button("Next question"):
-        del st.session_state[f"answer_{q['id']}"]
-        del st.session_state.q
-        st.rerun()
+st.button("Next question", on_click=new_question)
+
+latest, _ = db.history()
+rows = [(x["topic"], latest[x["id"]]) for x in questions if x["id"] in latest]
+if rows:
+    st.sidebar.subheader("Average score by topic")
+    df = pd.DataFrame(rows, columns=["topic", "score"])
+    st.sidebar.bar_chart(df.groupby("topic")["score"].mean())
