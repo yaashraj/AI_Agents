@@ -14,7 +14,11 @@ answer = st.text_area("Your answer", key=f"answer_{q['id']}")
 
 if st.button("Submit") and answer.strip():
     with st.spinner("Evaluating..."):
-        st.session_state.result = grade(q, answer)
+        try:
+            st.session_state.result = grade(q, answer)
+        except Exception as e:
+            st.session_state.result = None
+            st.error(f"Couldn't grade that, please submit again. ({e})")
 
 if st.session_state.result:
     result, points = st.session_state.result

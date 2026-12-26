@@ -17,10 +17,10 @@ questions = json.loads(
 
 
 class Feedback(BaseModel):
-    comment: str
     approach_works: bool
     is_optimal: bool
     mentions_complexity: bool
+    comment: str
     follow_up: str
 
 
@@ -32,16 +32,22 @@ def evaluate(question, reference, answer):
                 "You are a fair DSA interviewer. Judge only the candidate's answer, "
                 "not the reference. Accept any correct approach. "
                 "is_optimal is true only if the answer uses the best approach "
-                "in the reference. Do not require algorithm names."},
+                "in the reference. Do not require algorithm names. "
+                "Keep comment under 60 words and follow_up to one sentence. No code."},
             {"role": "user", "content":
                 f"Question: {question}\nReference: {reference}\n"
                 f"Candidate answer: {answer}"},
         ],
         format=Feedback.model_json_schema(),
-        options={"temperature": 0, "num_predict": 400},
+        options={"temperature": 0, "num_predict": 800},
     )
     return Feedback.model_validate_json(response["message"]["content"])
 
+def safe_evaluate(question, reference, answer):
+    try:
+        return evaluate(question, reference, answer)
+    except ValueError:   # includes invalid JSON from the model
+        return evaluate(question, reference, answer + " ")
 
 def score(f):
     if not f.approach_works:
@@ -71,7 +77,7 @@ def ask_follow_up(q, answer, follow_up):
         print("Could not check the follow-up:", e)
 
 def grade(q, answer):
-    result = evaluate(q["question"], q["reference"], answer)
+    result = safe_evaluate(q["question"], q["reference"], answer)
     result.mentions_complexity = bool(
         re.search(r"\bO\s*\(|\b(linear|constant) (time|space)", answer, re.I))
     points = score(result)
