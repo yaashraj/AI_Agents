@@ -8,7 +8,7 @@ import db
 
 import re
 
-MODEL = "llama3.2:3b"
+MODEL = "qwen2.5:3b"
 
 client = ollama.Client(timeout=120)
 
@@ -17,6 +17,7 @@ questions = json.loads(
 
 
 class Feedback(BaseModel):
+    reason: str
     approach_works: bool
     is_optimal: bool
     mentions_complexity: bool
@@ -29,11 +30,12 @@ def evaluate(question, reference, answer):
         model=MODEL,
         messages=[
             {"role": "system", "content":
-                "You are a fair DSA interviewer. Judge only the candidate's answer, "
-                "not the reference. Accept any correct approach. "
-                "is_optimal is true only if the answer uses the best approach "
-                "in the reference. Do not require algorithm names. "
-                "Keep comment under 60 words and follow_up to one sentence. No code."},
+                "You are a fair DSA interviewer. Judge only the candidate's answer. "
+                "First write reason: one sentence on whether that method solves the question. "
+                "approach_works is true if the method gives a correct result, even if slower. "
+                "It is false if the method is wrong or skips a necessary step. "
+                "is_optimal is true only if it is the Best approach in the reference. "
+                "Keep reason and comment under 30 words. No code."},
             {"role": "user", "content":
                 f"Question: {question}\nReference: {reference}\n"
                 f"Candidate answer: {answer}"},
