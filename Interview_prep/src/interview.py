@@ -48,6 +48,28 @@ def score(f):
         return 2
     return 6 + 2 * f.is_optimal + 2 * f.mentions_complexity
 
+def ask_follow_up(q, answer, follow_up):
+    reply = input("\nAnswer the follow-up (Enter to skip): ").strip()
+    if not reply:
+        return
+    try:
+        response = client.chat(
+            model=MODEL,
+            messages=[
+                {"role": "system", "content":
+                    "You are a DSA interviewer. Say if the follow-up answer is "
+                    "right and what is missing, in under 80 words."},
+                {"role": "user", "content":
+                    f"Question: {q['question']}\nReference: {q['reference']}\n"
+                    f"First answer: {answer}\nFollow-up: {follow_up}\n"
+                    f"Follow-up answer: {reply}"},
+            ],
+            options={"temperature": 0, "num_predict": 200},
+        )
+        print("Follow-up feedback:", response["message"]["content"])
+    except Exception as e:
+        print("Could not check the follow-up:", e)
+
 
 def run_question(q):
     print(f"\n[{q['topic']}] {q['question']}")
@@ -71,6 +93,7 @@ def run_question(q):
     print("Feedback:", result.comment)
     print("Reference:", q["reference"])
     print("Follow-up (think about it):", result.follow_up)
+    ask_follow_up(q, answer, result.follow_up)
     return points
 
 
