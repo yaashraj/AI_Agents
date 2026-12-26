@@ -8,7 +8,6 @@ try:
 except Exception:
     pass  # no secret: use local Ollama
 
-import db
 from interview import grade, pick_question, questions
 
 st.title("DSA Interview Prep")
@@ -18,8 +17,14 @@ choice = st.sidebar.selectbox("Topic", ["All"] + topics)
 topic = None if choice == "All" else choice
 
 
+# Scores live in this browser session only, so visitors don't share history
+scores = st.session_state.setdefault("scores", {})
+
+
 def new_question():
-    st.session_state.q = pick_question(topic)
+    current = st.session_state.get("q")
+    history = (st.session_state.scores, current["id"] if current else None)
+    st.session_state.q = pick_question(topic, history)
     st.session_state.result = None
     st.session_state.round = st.session_state.get("round", 0) + 1
 
@@ -36,7 +41,8 @@ answer = st.text_area("Your answer", key=f"answer_{st.session_state.round}")
 if st.button("Submit") and answer.strip():
     with st.spinner("Evaluating..."):
         try:
-            st.session_state.result = grade(q, answer)
+            st.session_state.result = grade(q, answer, save=False)
+            scores[q["id"]] = st.session_state.result[1]
         except Exception as e:
             st.session_state.result = None
             st.error(f"Couldn't grade that, please submit again. ({e})")
@@ -49,8 +55,7 @@ if st.session_state.result:
 
 st.button("Next question", on_click=new_question)
 
-latest, _ = db.history()
-rows = [(x["topic"], latest[x["id"]]) for x in questions if x["id"] in latest]
+rows = [(x["topic"], scores[x["id"]]) for x in questions if x["id"] in scores]
 if rows:
     st.sidebar.subheader("Average score by topic")
     df = pd.DataFrame(rows, columns=["topic", "score"])

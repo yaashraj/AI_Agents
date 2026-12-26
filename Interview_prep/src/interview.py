@@ -90,12 +90,13 @@ def ask_follow_up(q, answer, follow_up):
     except Exception as e:
         print("Could not check the follow-up:", e)
 
-def grade(q, answer):
+def grade(q, answer, save=True):
     result = safe_evaluate(q["question"], q["reference"], answer)
     result.mentions_complexity = bool(
         re.search(r"\bO\s*\(|\b(linear|constant) (time|space)", answer, re.I))
     points = score(result)
-    db.save(q["id"], points)
+    if save:
+        db.save(q["id"], points)
     return result, points
 
 def run_question(q):
@@ -120,8 +121,8 @@ def run_question(q):
     return points
 
 
-def pick_question(topic=None):
-    latest, last_id = db.history()
+def pick_question(topic=None, history=None):
+    latest, last_id = history or db.history()
     pool = [q for q in questions if topic in (None, q["topic"])]
     choices = [q for q in pool if q["id"] != last_id] or pool
     return min(choices, key=lambda q: latest.get(q["id"], -1))
