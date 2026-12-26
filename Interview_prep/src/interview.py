@@ -7,6 +7,7 @@ from pydantic import BaseModel
 import db
 
 import re
+import os
 
 MODEL = "qwen2.5:3b"
 
@@ -25,25 +26,36 @@ class Feedback(BaseModel):
     follow_up: str
 
 
-def evaluate(question, reference, answer):
-    response = client.chat(
-        model=MODEL,
-        messages=[
-            {"role": "system", "content":
-                "You are a fair DSA interviewer. Judge only the candidate's answer. "
-                "First write reason: one sentence on whether that method solves the question. "
-                "approach_works is true if the method gives a correct result, even if slower. "
-                "It is false if the method is wrong or skips a necessary step. "
-                "is_optimal is true only if it is the Best approach in the reference. "
-                "Keep reason and comment under 30 words. No code."},
-            {"role": "user", "content":
-                f"Question: {question}\nReference: {reference}\n"
-                f"Candidate answer: {answer}"},
-        ],
-        format=Feedback.model_json_schema(),
-        options={"temperature": 0, "num_predict": 800},
-    )
-    return Feedback.model_validate_json(response["message"]["content"])
+def evaluate(question, reference, answer, temperature=0):
+    system = (
+        "You are a fair DSA interviewer. Judge only the candidate's answer. "
+        "First write reason: one sentence on whether that method solves the question. "
+        "approach_works is true if the method gives a correct result, even if slower. "
+        "It is false if the method is wrong or skips a necessary step. "
+        "is_optimal is true only if it is the Best approach in the reference. "
+        "Keep reason and comment under 30 words. No code.")
+    user = (f"Question: {question}\nReference: {reference}\n"
+            f"Candidate answer: {answer}")
+    messages = [{"role": "system", "content": system},
+                {"role": "user", "content": user}]
+
+    if os.getenv("GROQ_API_KEY"):
+        from groq import Groq
+        messages[0]["content"] += (
+            f" Reply in JSON matching this schema: {json.dumps(Feedback.model_json_schema())}")
+        response = Groq().chat.completions.create(
+            model="openai/gpt-oss-20b", messages=messages,
+            response_format={"type": "json_object"},
+            reasoning_effort="low", temperature=temperature,
+            max_completion_tokens=1000)
+        content = response.choices[0].message.content
+    else:
+        response = client.chat(
+            model=MODEL, messages=messages,
+            format=Feedback.model_json_schema(),
+            options={"temperature": temperature, "num_predict": 800})
+        content = response["message"]["content"]
+    return Feedback.model_validate_json(content)
 
 def safe_evaluate(question, reference, answer):
     try:

@@ -1,5 +1,11 @@
+import os
 import pandas as pd
 import streamlit as st
+
+try:
+    os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass  # no secret: use local Ollama
 
 import db
 from interview import grade, pick_question, questions
