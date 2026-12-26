@@ -45,7 +45,11 @@ if st.button("Submit") and answer.strip():
             scores[q["id"]] = st.session_state.result[1]
         except Exception as e:
             st.session_state.result = None
-            st.error(f"Couldn't grade that, please submit again. ({e})")
+            if getattr(e, "status_code", None) == 429:
+                st.warning("The free grading limit is reached. Please try again later.")
+            else:
+                print("Grading error:", repr(e))   # shows in Manage app logs
+                st.error("Couldn't grade that. Please submit again.")
 
 if st.session_state.result:
     result, points = st.session_state.result
