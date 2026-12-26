@@ -3,7 +3,7 @@
 A DSA interview coach that asks questions, grades answers with a local LLM
 and brings back weak topics. It runs on your own machine, with no API cost.
 
-![App screenshot](docs/screenshot.png)
+![App screenshot](docs/image.png)
 
 ## Features
 - 50 DSA questions across arrays, trees, graphs, dynamic programming and more
