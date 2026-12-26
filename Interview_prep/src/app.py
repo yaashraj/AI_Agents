@@ -1,4 +1,5 @@
 import os
+
 import pandas as pd
 import streamlit as st
 
@@ -16,10 +17,12 @@ topics = sorted({q["topic"] for q in questions})
 choice = st.sidebar.selectbox("Topic", ["All"] + topics)
 topic = None if choice == "All" else choice
 
+
 def new_question():
     st.session_state.q = pick_question(topic)
     st.session_state.result = None
     st.session_state.round = st.session_state.get("round", 0) + 1
+
 
 if "q" not in st.session_state or st.session_state.topic != topic:
     st.session_state.topic = topic
